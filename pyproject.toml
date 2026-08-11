@@ -1,0 +1,67 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.18.5",
+    "basedpyright>=1.39.9",
+    "fastapi[standard]>=0.139.0",
+    "ruff>=0.15.21",
+    "sqlalchemy>=2.0.51",
+    "python-dotenv>=1.0.1",
+    "psycopg2==2.9.12",
+    "asyncpg>=0.31.0",
+    "aiosqlite>=0.22.1",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.6.0",
+]
+
+# ========== CONFIGURACIÓN DE RUFF ==========
+[tool.ruff]
+# Línea máxima permitida (FastAPI suele usar 88 o 100)
+line-length = 88
+
+# Excluir directorios que no necesitan linting
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+    "venv",
+    ".venv",
+    "migrations", # Alembic genera código que no queremos modificar
+]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "W",
+    "B",
+    "C4",
+    "UP",
+    "RUF",
+]
+ignore = [
+    "E501",
+    "B008",
+]
+
+# Configuración del formateador (opcional)
+[tool.ruff.format]
+# Similar a Black
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+# ========== CONFIGURACIÓN DE TIPO (basedpyright) ==========
+[tool.basedpyright]
+# Puedes añadir configuración si lo deseas
+typeCheckingMode = "basic"
